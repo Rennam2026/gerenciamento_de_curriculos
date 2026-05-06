@@ -1,0 +1,150 @@
+import { Curriculo } from "@/lib/types/curriculo";
+
+export const mockCurriculos: Curriculo[] = [
+  {
+    id: "1",
+    nome: "João Silva",
+    cargoDesejado: "Desenvolvedor Full Stack",
+    email: "joao.silva@email.com",
+    telefone: "(11) 98765-4321",
+    cpf: "123.456.789-10",
+    resumoProfissional:
+      "Desenvolvedor experiente com 5 anos em tecnologias web. Especialista em React, Node.js e arquitetura de microsserviços.",
+    foto: "/avatars/avatar-1.jpg",
+    dataCriacao: "2024-01-15",
+    dataAtualizacao: "2024-05-05",
+    experiencias: [
+      {
+        id: "exp-1",
+        empresa: "Tech Solutions Ltda",
+        cargo: "Desenvolvedor Full Stack Senior",
+        dataInicio: "2022-03-01",
+        descricao:
+          "Liderança técnica em projetos de grande escala usando React e Node.js",
+        ativo: true,
+      },
+      {
+        id: "exp-2",
+        empresa: "StartUp Digital",
+        cargo: "Desenvolvedor Full Stack",
+        dataInicio: "2020-06-01",
+        dataFim: "2022-02-28",
+        descricao: "Desenvolvimento de plataforma SaaS com stack MERN",
+      },
+    ],
+    formacoes: [
+      {
+        id: "form-1",
+        instituicao: "USP - Universidade de São Paulo",
+        curso: "Bacharelado em Ciência da Computação",
+        nivel: "Graduação",
+        dataInicio: "2016-02-01",
+        dataFim: "2020-12-20",
+        descricao: "Formação completa em desenvolvimento de software",
+      },
+      {
+        id: "form-2",
+        instituicao: "Udemy",
+        curso: "Advanced React & Redux",
+        nivel: "Certificação",
+        dataInicio: "2021-01-01",
+        dataFim: "2021-06-30",
+      },
+    ],
+    habilidades: [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker",
+      "AWS",
+      "Git",
+      "Agile",
+    ],
+  },
+  {
+    id: "2",
+    nome: "Maria Santos",
+    cargoDesejado: "Designer UX/UI",
+    email: "maria.santos@email.com",
+    telefone: "(11) 99876-5432",
+    cpf: "987.654.321-10",
+    resumoProfissional:
+      "Designer criativa com 4 anos de experiência em UX/UI. Paixão por criar interfaces intuitivas e acessíveis.",
+    foto: "/avatars/avatar-2.jpg",
+    dataCriacao: "2024-02-20",
+    dataAtualizacao: "2024-05-05",
+    experiencias: [
+      {
+        id: "exp-3",
+        empresa: "Design Studio Pro",
+        cargo: "Designer UX/UI Sênior",
+        dataInicio: "2022-01-01",
+        descricao:
+          "Responsável pelo design visual de aplicações web e mobile para clientes enterprise",
+        ativo: true,
+      },
+    ],
+    formacoes: [
+      {
+        id: "form-3",
+        instituicao: "FAAP - Fundação Armando Álvares Penteado",
+        curso: "Design Digital",
+        nivel: "Pós-graduação",
+        dataInicio: "2020-03-01",
+        dataFim: "2021-12-15",
+      },
+    ],
+    habilidades: [
+      "Figma",
+      "Adobe XD",
+      "Sketch",
+      "Prototyping",
+      "User Research",
+      "Accessibility",
+      "Wireframing",
+    ],
+  },
+  {
+    id: "3",
+    nome: "Carlos Oliveira",
+    cargoDesejado: "Engenheiro de Dados",
+    email: "carlos.oliveira@email.com",
+    telefone: "(21) 98765-4321",
+    cpf: "456.789.123-45",
+    resumoProfissional:
+      "Engenheiro de dados com experiência em Big Data e análise de dados. Especialista em pipelines de dados escaláveis.",
+    foto: "/avatars/avatar-3.jpg",
+    dataCriacao: "2024-03-10",
+    dataAtualizacao: "2024-05-05",
+    experiencias: [
+      {
+        id: "exp-4",
+        empresa: "Data Analytics Inc",
+        cargo: "Data Engineer",
+        dataInicio: "2021-05-01",
+        descricao: "Desenvolvimento de pipelines ETL e arquitetura de dados",
+        ativo: true,
+      },
+    ],
+    formacoes: [
+      {
+        id: "form-4",
+        instituicao: "UFRJ - Universidade Federal do Rio de Janeiro",
+        curso: "Engenharia da Computação",
+        nivel: "Graduação",
+        dataInicio: "2016-03-01",
+        dataFim: "2021-02-28",
+      },
+    ],
+    habilidades: [
+      "Python",
+      "Apache Spark",
+      "SQL",
+      "AWS",
+      "Kafka",
+      "Tableau",
+      "Machine Learning",
+    ],
+  },
+];
