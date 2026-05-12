@@ -2,16 +2,36 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { mockCurriculos } from '@/lib/data/mock-curriculos';
+import { Curriculo } from '@/lib/types/curriculo';
+import {
+  getMergedCurriculos,
+  getStoredCurriculos,
+  saveStoredCurriculos,
+  addDeletedCurriculoId,
+} from '@/lib/utils';
 import { FiArrowRight, FiEdit, FiTrash2, FiEye } from 'react-icons/fi';
 import { toast } from 'sonner';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function ListaCurriculos() {
-  const [curriculos, setCurriculos] = useState(mockCurriculos);
+  const [curriculos, setCurriculos] = useState<Curriculo[]>([]);
+
+  useEffect(() => {
+    setCurriculos(getMergedCurriculos())
+  }, [])
 
   const handleDelete = (id: string) => {
     setCurriculos(curriculos.filter((cv) => cv.id !== id));
+
+    const stored = getStoredCurriculos()
+    const isStored = stored.some((cv) => cv.id === id)
+
+    if (isStored) {
+      saveStoredCurriculos(stored.filter((cv) => cv.id !== id))
+    } else {
+      addDeletedCurriculoId(id)
+    }
+
     toast.success('Currículo excluído com sucesso!', {
       description: 'O currículo foi removido da lista.',
     });

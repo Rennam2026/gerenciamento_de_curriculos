@@ -1,8 +1,10 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { mockCurriculos } from '@/lib/data/mock-curriculos';
+import { Curriculo } from '@/lib/types/curriculo';
+import { getCurriculoById } from '@/lib/utils';
 import {
   FiArrowLeft,
   FiEdit,
@@ -17,8 +19,21 @@ import {
 import { notFound } from 'next/navigation';
 import { toast } from 'sonner';
 
-export default function DetalheCurriculo({ params }: { params: { id: string } }) {
-  const curriculo = mockCurriculos.find((cv) => cv.id === params.id);
+export default function DetalheCurriculo({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = React.use(params);
+  const [curriculo, setCurriculo] = React.useState<Curriculo | null>(null);
+  const [loaded, setLoaded] = React.useState(false);
+
+  React.useEffect(() => {
+    const saved = getCurriculoById(id)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurriculo(saved ?? null)
+    setLoaded(true)
+  }, [id])
+
+  if (!loaded) {
+    return null
+  }
 
   if (!curriculo) {
     notFound();
@@ -125,7 +140,7 @@ export default function DetalheCurriculo({ params }: { params: { id: string } })
               <div className="space-y-6">
                 {curriculo.experiencias.map((exp) => (
                   <div
-                    key={exp.id}
+                    key={`experiencia-${exp.id}`}
                     className="border-l-4 border-blue-600 pl-6 py-2"
                   >
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
@@ -167,7 +182,7 @@ export default function DetalheCurriculo({ params }: { params: { id: string } })
               <div className="space-y-6">
                 {curriculo.formacoes.map((form) => (
                   <div
-                    key={form.id}
+                    key={`formacao-${form.id}`}
                     className="border-l-4 border-indigo-600 pl-6 py-2"
                   >
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
@@ -216,7 +231,7 @@ export default function DetalheCurriculo({ params }: { params: { id: string } })
               <div className="flex flex-wrap gap-3">
                 {curriculo.habilidades.map((skill, idx) => (
                   <span
-                    key={idx}
+                    key={`habilidade-${idx}`}
                     className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-medium dark:bg-blue-900/30 dark:text-blue-300"
                   >
                     {skill}

@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { FiPlus, FiTrash2, FiArrowLeft } from 'react-icons/fi';
-import InputMask from 'react-input-mask';
 import Link from 'next/link';
 
 interface CurriculoFormData {
@@ -41,6 +40,21 @@ export default function NovoCurriculo() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentHabilidade, setCurrentHabilidade] = useState('');
+
+  const formatTelefone = (value: string) => {
+    const digits = value.replace(/\D/g, '').slice(0, 11);
+    if (digits.length <= 2) return `(${digits}`;
+    if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  };
+
+  const formatCPF = (value: string) => {
+    const digits = value.replace(/\D/g, '').slice(0, 11);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `${digits.slice(0, 3)}.${digits.slice(3)}`;
+    if (digits.length <= 9) return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6)}`;
+    return `${digits.slice(0, 3)}.${digits.slice(3, 6)}.${digits.slice(6, 9)}-${digits.slice(9)}`;
+  };
 
   const {
     register,
@@ -193,13 +207,14 @@ export default function NovoCurriculo() {
                     name="telefone"
                     control={control}
                     render={({ field }) => (
-                      <InputMask
+                      <Input
                         {...field}
-                        mask="(99) 99999-9999"
+                        id="telefone"
+                        inputMode="tel"
                         placeholder="(11) 98765-4321"
-                        className={`flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm ${
-                          errors.telefone ? 'border-red-500' : ''
-                        }`}
+                        value={field.value || ''}
+                        onChange={(event) => field.onChange(formatTelefone(event.target.value))}
+                        className={errors.telefone ? 'border-red-500' : ''}
                       />
                     )}
                   />
@@ -214,13 +229,14 @@ export default function NovoCurriculo() {
                     name="cpf"
                     control={control}
                     render={({ field }) => (
-                      <InputMask
+                      <Input
                         {...field}
-                        mask="999.999.999-99"
+                        id="cpf"
+                        inputMode="numeric"
                         placeholder="123.456.789-10"
-                        className={`flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm ${
-                          errors.cpf ? 'border-red-500' : ''
-                        }`}
+                        value={field.value || ''}
+                        onChange={(event) => field.onChange(formatCPF(event.target.value))}
+                        className={errors.cpf ? 'border-red-500' : ''}
                       />
                     )}
                   />
